@@ -1,0 +1,69 @@
+$timescale 1ns $end
+$scope module logic $end
+$var wire 8 count count $end
+$var wire 8 data_in data_in $end
+$var wire 8 data_out data_out $end
+$var wire 1 empty empty $end
+$var wire 1 rd_en rd_en $end
+$var wire 3 test_unf_count test_unf_count $end
+$var wire 3 test_unf_rd_ptr test_unf_rd_ptr $end
+$var wire 3 test_unf_wr_ptr test_unf_wr_ptr $end
+$var wire 1 wr_en wr_en $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b0 rd_en
+b0 test_unf_count
+b0 test_unf_rd_ptr
+b0 test_unf_wr_ptr
+b0 wr_en
+$end
+#0
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b0 rd_en
+b0 test_unf_count
+b0 test_unf_rd_ptr
+b0 test_unf_wr_ptr
+b0 wr_en
+
+#10
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b1 rd_en
+b0 test_unf_count
+b0 test_unf_rd_ptr
+b0 test_unf_wr_ptr
+b0 wr_en
+
+#20
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b1 rd_en
+b0 test_unf_count
+b0 test_unf_rd_ptr
+b0 test_unf_wr_ptr
+b0 wr_en
+
+#30
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b0 rd_en
+b0 test_unf_count
+b0 test_unf_rd_ptr
+b0 test_unf_wr_ptr
+b0 wr_en
+
+#40

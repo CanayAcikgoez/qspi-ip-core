@@ -1,0 +1,69 @@
+
+============================================================
+[TEST] FIFO Basic Operations
+============================================================
+  [1/4] FIFO füllen...
+  [2/4] FIFO Full Flag: 1
+  [3/4] FIFO lesen...
+  [4/4] FIFO Empty Flag: 1
+  Expected: [10, 20, 30, 40]
+  Got:      [10, 20, 30, 40]
+============================================================
+[ASSERT]:  PASS - FIFO Unit-Test bestanden!
+============================================================
+
+============================================================
+[TEST] FIFO Watermark
+============================================================
+  Watermark: 3
+  Fülle FIFO bis über Watermark...
+    Count: 0, below_wm: 1, above_wm: 0
+    Count: 1, below_wm: 1, above_wm: 0
+    Count: 2, below_wm: 1, above_wm: 0
+    Count: 3, below_wm: 1, above_wm: 1
+    Count: 4, below_wm: 0, above_wm: 1
+  Leere FIFO unter Watermark...
+    Count: 5, below_wm: 0, above_wm: 1
+    Count: 4, below_wm: 0, above_wm: 1
+    Count: 3, below_wm: 1, above_wm: 1
+============================================================
+[ASSERT]:  PASS - Watermark Test bestanden!
+============================================================
+
+============================================================
+[TEST] FIFO Simultaneous Read/Write
+============================================================
+  [1/4] FIFO mit 2 Werten vorfüllen...
+  [2/4] Initial Count: 2
+  [3/4] Simultanes Read+Write...
+  [4/4] Read Value: 0xAA (erwartet: 0xAA)
+      Count: 2 -> 3
+============================================================
+[ASSERT]:  PASS - Simultaneous Read/Write funktioniert!
+============================================================
+
+============================================================
+[TEST] FIFO Overflow Protection
+============================================================
+  [1/3] FIFO komplett füllen...
+  [2/3] FIFO Full: 1, Count: 4
+  [3/3] Versuche weitere Writes (sollten ignoriert werden)...
+      Count nach Overflow-Versuchen: 4 (erwartet: 4)
+============================================================
+[ASSERT]:  PASS - Overflow Protection Test bestanden!
+============================================================
+
+============================================================
+[TEST] FIFO Underflow Protection
+============================================================
+  [1/3] FIFO ist initial leer...
+      Empty: 1, Count: 0
+  [2/3] Versuche Reads von leerem FIFO...
+  [3/3] Count nach Underflow-Versuchen: 0 (erwartet: 0)
+============================================================
+[ASSERT]:  PASS - Underflow Protection Test bestanden!
+============================================================
+
+============================================================
+[FERTIG] Alle FIFO Tests bestanden!
+============================================================

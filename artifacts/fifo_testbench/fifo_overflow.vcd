@@ -1,0 +1,103 @@
+$timescale 1ns $end
+$scope module logic $end
+$var wire 8 count count $end
+$var wire 8 data_in data_in $end
+$var wire 1 full full $end
+$var wire 1 rd_en rd_en $end
+$var wire 3 test_ovf_count test_ovf_count $end
+$var wire 3 test_ovf_rd_ptr test_ovf_rd_ptr $end
+$var wire 3 test_ovf_wr_ptr test_ovf_wr_ptr $end
+$var wire 1 wr_en wr_en $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+b0 count
+b0 data_in
+b0 full
+b0 rd_en
+b0 test_ovf_count
+b0 test_ovf_rd_ptr
+b0 test_ovf_wr_ptr
+b1 wr_en
+$end
+#0
+b0 count
+b0 data_in
+b0 full
+b0 rd_en
+b0 test_ovf_count
+b0 test_ovf_rd_ptr
+b0 test_ovf_wr_ptr
+b1 wr_en
+
+#10
+b1 count
+b1 data_in
+b0 full
+b0 rd_en
+b1 test_ovf_count
+b0 test_ovf_rd_ptr
+b1 test_ovf_wr_ptr
+b1 wr_en
+
+#20
+b10 count
+b10 data_in
+b0 full
+b0 rd_en
+b10 test_ovf_count
+b0 test_ovf_rd_ptr
+b10 test_ovf_wr_ptr
+b1 wr_en
+
+#30
+b11 count
+b11 data_in
+b0 full
+b0 rd_en
+b11 test_ovf_count
+b0 test_ovf_rd_ptr
+b11 test_ovf_wr_ptr
+b1 wr_en
+
+#40
+b100 count
+b0 data_in
+b1 full
+b0 rd_en
+b100 test_ovf_count
+b0 test_ovf_rd_ptr
+b100 test_ovf_wr_ptr
+b0 wr_en
+
+#50
+b100 count
+b11111111 data_in
+b1 full
+b0 rd_en
+b100 test_ovf_count
+b0 test_ovf_rd_ptr
+b100 test_ovf_wr_ptr
+b1 wr_en
+
+#60
+b100 count
+b11111111 data_in
+b1 full
+b0 rd_en
+b100 test_ovf_count
+b0 test_ovf_rd_ptr
+b100 test_ovf_wr_ptr
+b1 wr_en
+
+#70
+b100 count
+b0 data_in
+b1 full
+b0 rd_en
+b100 test_ovf_count
+b0 test_ovf_rd_ptr
+b100 test_ovf_wr_ptr
+b0 wr_en
+
+#80

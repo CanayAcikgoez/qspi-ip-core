@@ -1,0 +1,180 @@
+======================================================================
+VERDRAHTUNGSTESTS
+======================================================================
+
+[TEST] Decoder Routing
+----------------------------------------
+  Writing to SPI0 @ 0x0048 (txdata)
+    SPI0 responded: True
+  Writing to SPI1 @ 0x0148 (txdata)
+    SPI1 responded: True
+  ✓ Decoder funktioniert!
+
+→ Zyklen: 4
+
+[TEST] Separate Clock-Konfiguration
+----------------------------------------
+  SPI0 sckdiv = 10
+  SPI1 sckdiv = 3
+  ✓ Separate Konfiguration funktioniert!
+
+→ Zyklen: 8
+
+[TEST] Unabhängige CS-Signale
+----------------------------------------
+  SPI0 CS: 0 (should be 0)
+  SPI1 CS: 1 (should be 1)
+  ✓ CS-Signale unabhängig!
+
+→ Zyklen: 10
+
+======================================================================
+
+Clearing FIFOs...
+✓ TX and RX FIFOs cleared
+
+======================================================================
+CORE TESTS
+======================================================================
+
+======================================================================
+[TEST 1] RDID - Beide Flashes nacheinander
+======================================================================
+  [SPI0] RDID
+  [SPI1] RDID
+  Flash0: ['0x01', '0x60', '0x19']
+  Flash1: ['0x01', '0x60', '0x19']  
+  Expected: ['0x01', '0x60', '0x19']
+[ASSERT]: ✓ PASS
+======================================================================
+
+→ Zyklen: 300
+
+======================================================================
+[TEST 2] Write+Read Flash0 - 'FLASH0' schreiben und lesen
+======================================================================
+  [SPI0] Writing 'FLASH0' @ 0x001000
+    Waiting for WIP=0...
+    ✓ Written
+  [SPI0] Reading @ 0x001000
+  Expected: b'FLASH0'
+  Got:      b'FLASH0'
+[ASSERT]: ✓ PASS
+======================================================================
+
+→ Zyklen: 968
+
+======================================================================
+[TEST 3] Write+Read Flash1 - 'FLASH1' schreiben und lesen
+======================================================================
+  [SPI1] Writing 'FLASH1' @ 0x002000
+    Waiting for WIP=0...
+    ✓ Written
+  [SPI1] Reading @ 0x002000
+  Expected: b'FLASH1'
+  Got:      b'FLASH1'
+[ASSERT]: ✓ PASS
+======================================================================
+
+→ Zyklen: 968
+
+======================================================================
+[TEST 4] Cross-Isolation - Flash0 enthält keine Daten von Flash1
+======================================================================
+  [SPI0] Reading @ 0x003000 (unbeschriebene Adresse)
+  Read: ['0xFF', '0xFF', '0xFF', '0xFF', '0xFF', '0xFF']
+  Expected: [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+[ASSERT]: ✓ PASS - Unbeschriebene Bereiche sind 0xFF
+======================================================================
+
+→ Zyklen: 366
+
+======================================================================
+[TEST 5] Parallel Operations - RDID auf beiden SPIs gleichzeitig
+======================================================================
+  Filling TX FIFOs...
+  Activating both CS simultaneously...
+  Reading RX FIFOs...
+  Flash0: ['0x01', '0x60', '0x19']
+  Flash1: ['0x01', '0x60', '0x19']
+[ASSERT]: ✓ PASS - Parallele Operationen funktionieren!
+======================================================================
+
+→ Zyklen: 176
+
+======================================================================
+ADVANCED TESTS
+======================================================================
+
+======================================================================
+[TEST 6] Mirror Write - Gleiche Daten parallel auf beide Flashes
+======================================================================
+  Writing 'MIRROR!' @ 0x004000 on BOTH flashes...
+    Activating both CS simultaneously...
+    Waiting for WIP=0 on both flashes...
+    ✓ Both writes completed
+  Verifying Flash0 @ 0x004000...
+  Verifying Flash1 @ 0x004000...
+  Expected:    b'MIRROR!'
+  Flash0 got:  b'MIRROR!'
+  Flash1 got:  b'MIRROR!'
+[ASSERT]: ✓ PASS - Mirror Write erfolgreich!
+======================================================================
+
+→ Zyklen: 1600
+
+======================================================================
+[TEST 7] Data Migration - Kopiere von Flash0 → Flash1
+======================================================================
+  [Phase 1] Reading 6 bytes from Flash0 @ 0x001000...
+    Read: b'FLASH0'
+  [Phase 2] Writing 6 bytes to Flash1 @ 0x005000...
+    Waiting for WIP=0...
+    ✓ Migration completed
+  [Phase 3] Verifying Flash1 @ 0x005000...
+  Source (Flash0): b'FLASH0'
+  Target (Flash1): b'FLASH0'
+[ASSERT]: ✓ PASS - Data Migration erfolgreich!
+======================================================================
+
+→ Zyklen: 1334
+
+======================================================================
+[TEST 8] RAID-0 Stripe - Daten abwechselnd verteilen
+======================================================================
+  Data to stripe: 'RAID0_STRIPE' (12 bytes)
+  Strategy: Even bytes → Flash0, Odd bytes → Flash1
+    Flash0 (even): b'RI0SRP' @ 0x006000
+    Flash1 (odd):  b'AD_TIE' @ 0x006000
+    ✓ Stripe write completed
+  Reconstructing striped data...
+  Original:      b'RAID0_STRIPE'
+  Reconstructed: b'RAID0_STRIPE'
+[ASSERT]: ✓ PASS - RAID-0 Striping funktioniert!
+   Benefit: Theoretisch 2x Throughput bei parallel read
+======================================================================
+
+→ Zyklen: 1936
+
+======================================================================
+MULTI-SPI TEST SUMMARY
+======================================================================
+Verdrahtungstests:
+  ✓ Decoder Routing
+  ✓ Separate Clock-Konfiguration
+  ✓ Unabhängige CS-Signale
+
+Core Tests:
+  Test 1: RDID auf beiden Flashes
+  Test 2: Write+Read Flash0
+  Test 3: Write+Read Flash1
+  Test 4: Cross-Isolation Check
+  Test 5: Parallele RDID Operationen
+
+Advanced Tests:
+  Test 6: Mirror Write (Redundanz)
+  Test 7: Data Migration (Flash0 → Flash1)
+  Test 8: RAID-0 Striping (Performance)
+======================================================================
+ Multi-SPI Testbench abgeschlossen!
+======================================================================

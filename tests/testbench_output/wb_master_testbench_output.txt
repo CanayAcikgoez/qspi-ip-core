@@ -1,0 +1,151 @@
+============================================================
+ WISHBONE MASTER TEST SUITE (Solo Tests)
+============================================================
+
+=== RDID-Test ===
+
+=== STARTE TEST: RDID ===
+ RDID DONE nach 347 Zyklen  (ok=1)
+ID: 01 60 19
+  [OK] RDID SUCCESS (S25FL256L)
+
+=== WREN-Test ===
+
+=== STARTE TEST: WREN ===
+   WREN → WEL=1
+ WREN DONE nach 95 Zyklen  (ok=1)
+  [OK] WREN SUCCESS (WEL=1)
+
+=== RDSR1-Test ===
+
+=== STARTE TEST: RDSR1 ===
+ RDSR1 DONE nach 182 Zyklen  (ok=1)
+RDSR1(SR1): 0x00
+
+=== PAGE_PROGRAM (0x001000 -> DE AD BE EF) ===
+
+=== STARTE TEST: PP ===
+  WRITE Address: 0x001000
+  WRITE Data: DE AD BE EF (hardcoded)
+ PP DONE nach 861 Zyklen  (ok=1)
+
+============================================================
+📝 PP_READ Test @ 0x001000
+============================================================
+
+=== PAGE_PROGRAM + READ (0x001000 -> DE AD BE EF) ===
+
+=== STARTE TEST: PP_READ ===
+  WRITE Address: 0x001000
+  WRITE Data: DE AD BE EF (hardcoded)
+  Cycle  1000: state=2, step=50
+Cycle 1000: state=2, step=50
+ PP_READ DONE nach 1533 Zyklen  (ok=1)
+Written:   DE AD BE EF
+Flash:     DE AD BE EF
+Read back: DE AD BE EF
+  [OK] PP_READ SUCCESS
+
+============================================================
+  SECTOR_ERASE Test @ 0x002000
+============================================================
+
+=== SECTOR_ERASE (0x002000) ===
+
+=== STARTE TEST: ERASE ===
+  ERASE Address: 0x002000
+     Sektor 0x002000-0x002FFF gelöscht (simuliert)
+ ERASE DONE nach 38 Zyklen  (ok=1)
+Sektor 0x002000: FF FF FF FF FF FF FF FF...
+  [OK] SECTOR_ERASE SUCCESS (4KB erased)
+
+============================================================
+ HELLO WORLD Test @ 0x005000
+============================================================
+
+=== HELLO_WORLD (0x005000) ===
+
+=== STARTE TEST: HELLO_WORLD ===
+  WRITE Address: 0x005000
+  WRITE Data: Hello World\n (12 bytes, hardcoded)
+  Cycle  1000: state=3, step=33
+Cycle 1000: state=3, step=33
+ HELLO_WORLD DONE nach 1535 Zyklen  (ok=1)
+Hex:   48 65 6C 6C 6F 20 57 6F 72 6C 64 0A
+ASCII: 'Hello World.'
+  [OK] HELLO WORLD SUCCESS
+
+=== STARTE TEST: HELLO_WORLD_IRQ ===
+  WRITE Address: 0x005000
+  WRITE Data: Hello World\n (12 bytes, hardcoded)
+  Cycle  1000: state=3, step=54
+Cycle 1000: state=3, step=54
+ HELLO_WORLD_IRQ DONE nach 1526 Zyklen  (ok=1)
+Hex:   48 65 6C 6C 6F 20 57 6F 72 6C 64 0A
+ASCII: 'Hello World.'
+  [OK] HELLO WORLD SUCCESS
+
+============================================================
+ QSPI MODE TESTS
+============================================================
+
+=== QSPI Enable/Disable Test ===
+
+=== STARTE TEST: QSPI_ON_OFF ===
+ QSPI_ON_OFF DONE nach 212 Zyklen  (ok=1)
+  [OK] QSPI MODE CYCLE SUCCESS
+     QPIEN(on) → QPIEX(off) ✓
+
+=== QSPI RDID Test ===
+
+=== STARTE TEST: QSPI_RDID ===
+ QSPI_RDID DONE nach 281 Zyklen  (ok=1)
+ID: 01 60 19
+  [OK] QSPI RDID SUCCESS 
+     [WARN]  Flash noch im QSPI Mode (qpi_flash=1)
+
+=== QSPI WREN/WRDI Test ===
+
+=== STARTE TEST: QSPI_WREN_WRDI ===
+   WREN  → WEL=1
+   WRDI  → WEL=0
+ QSPI_WREN_WRDI DONE nach 242 Zyklen  (ok=1)
+  [OK] QSPI WREN/WRDI SUCCESS
+     QPIEN → WREN(WEL=1) → WRDI(WEL=0) ✓
+
+=== QSPI SECTOR_ERASE Test ===
+
+=== STARTE TEST: QSPI_SE ===
+  ERASE Address: 0x003000
+ QSPI_SE DONE nach 272 Zyklen  (ok=1)
+Sektor 0x003000: FF FF FF FF FF FF FF FF...
+  [OK] QSPI SECTOR_ERASE SUCCESS 
+
+============================================================
+ QSPI HELLO WORLD Test @ 0x006000
+============================================================
+
+=== QSPI_HELLO_WORLD (0x006000) ===
+
+=== STARTE TEST: QSPI_HELLO_WORLD ===
+  WRITE Address: 0x006000
+  WRITE Data: Hello World\n (12 bytes, hardcoded)
+ QSPI_HELLO_WORLD DONE nach 614 Zyklen  (ok=1)
+Hex:   48 65 6C 6C 6F 20 57 6F 72 6C 64 0A
+ASCII: 'Hello World.'
+  [OK] HELLO WORLD SUCCESS
+
+============================================================
+ Alle Tests abgeschlossen!
+============================================================
+
+Test-Übersicht:
+  • Basis-Commands: RDID, WREN, RDSR1
+  • PP_READ @ 0x001000: Schreibt 4 bytes, liest sie zurück
+  • ERASE @ 0x002000: Löscht 4KB Sektor
+  • HELLO_WORLD @ 0x005000: Schreibt 12 bytes (SPI Mode)
+  • QSPI_ON_OFF: QPIEN -> QPIEX Mode-Wechsel
+  • QSPI_RDID: Liest Flash-ID im QSPI Mode (4× schneller)
+  • QSPI_WREN_WRDI: WREN -> WEL=1, WRDI -> WEL=0 im QSPI Mode
+  • QSPI_SE @ 0x003000: Löscht 4KB Sektor im QSPI Mode (4× schneller)
+  • QSPI_HELLO_WORLD @ 0x006000: Schreibt 12 bytes (QSPI Mode - 4× schneller!)

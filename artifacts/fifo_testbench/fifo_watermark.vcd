@@ -1,0 +1,143 @@
+$timescale 1ns $end
+$scope module logic $end
+$var wire 1 above_wm above_wm $end
+$var wire 1 below_wm below_wm $end
+$var wire 4 count count $end
+$var wire 8 data_in data_in $end
+$var wire 8 data_out data_out $end
+$var wire 1 empty empty $end
+$var wire 1 full full $end
+$var wire 1 rd_en rd_en $end
+$var wire 4 test_wm_count test_wm_count $end
+$var wire 4 test_wm_rd_ptr test_wm_rd_ptr $end
+$var wire 4 test_wm_wr_ptr test_wm_wr_ptr $end
+$var wire 1 wr_en wr_en $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+b0 above_wm
+b1 below_wm
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b0 full
+b0 rd_en
+b0 test_wm_count
+b0 test_wm_rd_ptr
+b0 test_wm_wr_ptr
+b1 wr_en
+$end
+#0
+b0 above_wm
+b1 below_wm
+b0 count
+b0 data_in
+b0 data_out
+b1 empty
+b0 full
+b0 rd_en
+b0 test_wm_count
+b0 test_wm_rd_ptr
+b0 test_wm_wr_ptr
+b1 wr_en
+
+#10
+b0 above_wm
+b1 below_wm
+b1 count
+b1 data_in
+b0 data_out
+b0 empty
+b0 full
+b0 rd_en
+b1 test_wm_count
+b0 test_wm_rd_ptr
+b1 test_wm_wr_ptr
+b1 wr_en
+
+#20
+b0 above_wm
+b1 below_wm
+b10 count
+b10 data_in
+b0 data_out
+b0 empty
+b0 full
+b0 rd_en
+b10 test_wm_count
+b0 test_wm_rd_ptr
+b10 test_wm_wr_ptr
+b1 wr_en
+
+#30
+b1 above_wm
+b1 below_wm
+b11 count
+b11 data_in
+b0 data_out
+b0 empty
+b0 full
+b0 rd_en
+b11 test_wm_count
+b0 test_wm_rd_ptr
+b11 test_wm_wr_ptr
+b1 wr_en
+
+#40
+b1 above_wm
+b0 below_wm
+b100 count
+b100 data_in
+b0 data_out
+b0 empty
+b0 full
+b0 rd_en
+b100 test_wm_count
+b0 test_wm_rd_ptr
+b100 test_wm_wr_ptr
+b1 wr_en
+
+#50
+b1 above_wm
+b0 below_wm
+b101 count
+b0 data_in
+b0 data_out
+b0 empty
+b0 full
+b1 rd_en
+b101 test_wm_count
+b0 test_wm_rd_ptr
+b101 test_wm_wr_ptr
+b0 wr_en
+
+#60
+b1 above_wm
+b0 below_wm
+b100 count
+b0 data_in
+b1 data_out
+b0 empty
+b0 full
+b1 rd_en
+b100 test_wm_count
+b1 test_wm_rd_ptr
+b101 test_wm_wr_ptr
+b0 wr_en
+
+#70
+b1 above_wm
+b1 below_wm
+b11 count
+b0 data_in
+b10 data_out
+b0 empty
+b0 full
+b1 rd_en
+b11 test_wm_count
+b10 test_wm_rd_ptr
+b101 test_wm_wr_ptr
+b0 wr_en
+
+#80

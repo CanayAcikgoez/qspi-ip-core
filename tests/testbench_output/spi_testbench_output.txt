@@ -1,0 +1,564 @@
+============================================================
+[TEST] SPI MODES (CPOL/CPHA)
+============================================================
+
+[Mode 0] CPOL=0, CPHA=0
+  ✓ SCLK idle = 0 (correct)
+  Sende: 0xA5 (0b10100101)
+  ✓ Mode 0 completed   
+
+[Mode 1] CPOL=0, CPHA=1
+  ✓ SCLK idle = 0 (correct)
+  Sende: 0xA5 (0b10100101)
+  ✓ Mode 1 completed
+
+[Mode 2] CPOL=1, CPHA=0
+  ✓ SCLK idle = 1 (correct)
+  Sende: 0xA5 (0b10100101)
+  ✓ Mode 2 completed
+
+[Mode 3] CPOL=1, CPHA=1
+  ✓ SCLK idle = 1 (correct)
+  Sende: 0xA5 (0b10100101)
+  ✓ Mode 3 completed
+
+============================================================
+SPI MODE TEST SUMMARY
+============================================================
+Mode 0: ✓ PASS
+Mode 1: ✓ PASS
+Mode 2: ✓ PASS
+Mode 3: ✓ PASS
+============================================================
+[ASSERT]: ✓ ALL MODES PASS
+============================================================
+→ Zyklen: 262
+
+[TEST] RDID
+  RX: ['0x00', '0x01', '0x60', '0x19']
+  Expected: ['0x01', '0x60', '0x19']
+  Got:      ['0x01', '0x60', '0x19']
+[ASSERT]: ✓ PASS
+→ Zyklen: 162
+
+[TEST] RDSR1
+  RX: ['0x00', '0x00']
+  SR1: 0x00 (WIP=0, WEL=0)
+[ASSERT]: ✓ PASS
+→ Zyklen: 88
+
+[TEST] WREN
+  wel_flash (CS low): 1
+[ASSERT]: ✓ PASS
+→ Zyklen: 58
+
+[TEST] WREN + WRDI
+  [1/2] WREN...
+    wel_flash: 1
+  [2/2] WRDI...
+    wel_flash: 0
+[ASSERT] WREN setzt WEL:   ✓ PASS
+[ASSERT] WRDI löscht WEL:  ✓ PASS
+→ Zyklen: 106
+
+[TEST] CLSR
+  [1/2] WREN...
+    wel_flash: 1
+  [2/2] CLSR...
+    wel_flash: 0
+[ASSERT] WREN setzt WEL:   ✓ PASS
+[ASSERT] CLSR löscht WEL:  ✓ PASS
+→ Zyklen: 106
+
+[TEST] PP (Page Program)
+  [1/2] WREN + PP @ 0x001000 (ein Frame)...
+  [2/2] Warte auf WIP=0...
+  Expected: ['0xAA', '0xBB', '0xCC', '0xDD', '0xEE']
+  Got:      ['0xAA', '0xBB', '0xCC', '0xDD', '0xEE']
+[ASSERT]: ✓ PASS
+→ Zyklen: 576
+
+[TEST] READ
+  [1/3] Write 0xAA @ 0x001000...
+  [2/3] Warte auf WIP=0...
+  [3/3] READ @ 0x001000...
+  RX: ['0x00', '0x00', '0x00', '0x00', '0xAA']
+  Expected: 0xAA
+  Got:      0xAA
+[ASSERT]: ✓ PASS
+→ Zyklen: 618
+
+[TEST] Hello World
+  [1/3] Write "Hello World!" @ 0x000100...
+  [2/3] Warte auf WIP=0...
+  [3/3] READ 12 bytes...
+  Total RX: 16 bytes
+  Expected: b'Hello World!'
+  Got:      b'Hello World!'
+[ASSERT]: ✓ PASS
+→ Zyklen: 1410
+
+[TEST] SE (Sector Erase)
+  [1/4] Write test data @ 0x002000...
+    Memory[0x002000] vor SE: 0x45
+  [2/4] SE @ 0x002000...
+  [3/4] Simuliere Erase (patch memory)...
+    Sektor 0x002000-0x002FFF gelöscht (simuliert)
+  [4/4] Warte auf WIP=0 (Erase complete)...
+  Vor SE:  0x45
+  Nach SE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 789
+
+[TEST] BE (Block Erase)
+  [1/4] Write test data @ 0x005000...
+    Memory[0x005000] vor BE: 0x42
+  [2/4] BE @ 0x000000 (löscht ganzen Chip)...
+  [3/4] Simuliere Erase (patch memory)...
+    Block 0x000000-0x00FFFF gelöscht (simuliert)
+  [4/4] Warte auf WIP=0 (Erase complete)...
+  Vor BE:  0x42
+  Nach BE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 691
+
+[TEST] HBE (Half Block Erase)
+  [1/4] Write test data @ 0x008000...
+    Memory[0x008000] vor HBE: 0x48
+  [2/4] HBE @ 0x008000...
+  [3/4] Simuliere Erase (patch memory)...
+    Block 0x008000-0x00FFFF gelöscht (simuliert)
+  [4/4] Warte auf WIP=0 (Erase complete)...
+  Vor HBE:  0x48
+  Nach HBE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 727
+
+[TEST] CE (Chip Erase)
+  [1/4] Write test data @ 0x006000...
+    Memory[0x006000] vor CE: 0x43
+  [2/4] CE (Chip Erase)...
+  [3/4] Simuliere Erase (patch memory)...
+    Gesamter Chip 0x000000-0x00FFFF gelöscht (simuliert)
+  [4/4] Warte auf WIP=0 (Erase complete)...
+  Vor CE:  0x43
+  Nach CE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 691
+
+
+============================================================
+[TEST] FIFO Watermark & Interrupts
+============================================================
+  [Setup] Leere RX FIFO...
+  [Setup] Leere TX FIFO...
+
+  [TX WATERMARK TEST]
+  -------------------
+  [1/4] Konfiguriere: txmark=2, TX INT enabled
+  [2/4] Check: TX FIFO leer → IRQ aktiv?
+    IP Register: 0x01 (TX bit: 1)
+    IRQ Signal:  1
+    ✓ TX Interrupt aktiv (FIFO leer)
+  [3/4] Schreibe 3 Bytes ins TX FIFO (über txmark=2)...
+  [4/4] Check: TX FIFO > watermark → IRQ inaktiv?
+    IP Register: 0x00 (TX bit: 0)
+    IRQ Signal:  0
+    ✓ TX Interrupt inaktiv (FIFO gefüllt)
+
+  [RX WATERMARK TEST]
+  -------------------
+  [1/3] Konfiguriere: rxmark=3, RX INT enabled
+  [2/3] Check: RX FIFO leer → IRQ inaktiv?
+    IP Register: 0x00 (RX bit: 0)
+    IRQ Signal:  0
+    ✓ RX Interrupt inaktiv (FIFO leer)
+  [3/3] Führe RDID aus um RX zu füllen...
+    IP Register: 0x02 (RX bit: 1)
+    IRQ Signal:  1
+    ✓ RX Interrupt aktiv (FIFO >= rxmark)
+
+  [BEIDE INTERRUPTS TEST]
+  -----------------------
+  [1/2] Enable beide Interrupts...
+  [2/2] Check: TX leer + RX voll → Beide Interrupts?
+    IP Register: 0x03 (TX:1, RX:1)
+    IRQ Signal:  1
+    ✓ Beide Interrupts aktiv
+
+============================================================
+WATERMARK & INTERRUPT TEST SUMMARY
+============================================================
+  ✓ PASS: TX Watermark: FIFO leer → INT aktiv
+  ✓ PASS: TX Watermark: FIFO voll → INT inaktiv
+  ✓ PASS: RX Watermark: FIFO leer → INT inaktiv
+  ✓ PASS: RX Watermark: FIFO voll → INT aktiv
+  ✓ PASS: Beide Interrupts gleichzeitig
+============================================================
+[ASSERT]: ✓ ALL WATERMARK TESTS PASS
+============================================================
+→ Zyklen: 396
+
+
+============================================================
+[TEST] Page Program mit aktiver Watermark-Nutzung
+============================================================
+  [Setup] Leere TX FIFO...
+
+  [Konfiguration]
+  ---------------
+    TX Watermark: 8 bytes
+    TX Interrupt: ENABLED
+    FIFO Depth:   32 bytes
+
+    Ziel-Adresse: 0x001000
+    Flash Offset: Byte 4096 bis 4223
+    Payload Size: 128 bytes
+    Payload Data: 0x00..0x7F (sequentiell)
+    Erste 16 Bytes: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+    Letzte 16 Bytes: 70 71 72 73 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F
+
+  [1/4] WREN...
+    ✓ Write Enable gesetzt
+
+  [2/4] Page Program mit Watermark-basiertem Refill
+  --------------------------------------------------------
+    Phase 1: Command & Adresse
+
+    Phase 2: Initial Fill (12 bytes)
+    Schreibe: 00 01 02 03 04 05 06 07 08 09 0A 0B
+    TX FIFO Status: NOT FULL
+
+    Phase 3: Transfer starten (CS LOW)
+
+    Phase 4: Watermark-basiertes Refilling
+    ----------------------------------------------------
+
+    🔔 IRQ #1: TX Watermark erreicht!
+       └─ Bytes geschrieben: 12/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 20 bytes...
+       └─ Daten: 0C 0D 0E 0F 10 11 12 13 14 15...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    🔔 IRQ #2: TX Watermark erreicht!
+       └─ Bytes geschrieben: 32/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 20 bytes...
+       └─ Daten: 20 21 22 23 24 25 26 27 28 29...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    🔔 IRQ #3: TX Watermark erreicht!
+       └─ Bytes geschrieben: 52/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 20 bytes...
+       └─ Daten: 34 35 36 37 38 39 3A 3B 3C 3D...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    🔔 IRQ #4: TX Watermark erreicht!
+       └─ Bytes geschrieben: 72/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 20 bytes...
+       └─ Daten: 48 49 4A 4B 4C 4D 4E 4F 50 51...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    🔔 IRQ #5: TX Watermark erreicht!
+       └─ Bytes geschrieben: 92/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 20 bytes...
+       └─ Daten: 5C 5D 5E 5F 60 61 62 63 64 65...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    🔔 IRQ #6: TX Watermark erreicht!
+       └─ Bytes geschrieben: 112/128
+       └─ TX FIFO: <= 8 bytes
+       └─ Refilling: 16 bytes...
+       └─ Daten: 70 71 72 73 74 75 76 77 78 79...
+       └─ Nach Refill: TX FIFO hat Platz, IRQ=0
+
+    ✓ Alle 128 Bytes in TX FIFO geschrieben!
+    ✓ Anzahl Refills: 6
+
+    Phase 5: Warte auf Transfer-Ende...
+    ✓ Transfer beendet (CS HIGH)
+
+  [3/4] Warte auf Flash Programming...
+    ✓ Flash Programming abgeschlossen nach 1 Polls (WIP=0)
+
+  [4/4] Verify: Lese Flash Memory direkt aus
+    Flash Adresse: 0x001000
+    Flash Offset:  Byte 4096 bis 4223
+    Erste 16 Bytes im Flash: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+    Letzte 16 Bytes im Flash: 70 71 72 73 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F
+
+    Bytes geprüft: 128
+    Fehler:        0
+    ✓ Alle 128 Bytes korrekt im Flash gespeichert!
+
+============================================================
+PAGE PROGRAM MIT WATERMARK - ZUSAMMENFASSUNG
+============================================================
+  Payload Size:      128 bytes
+  TX Watermark:      8 bytes
+  Initial Fill:      12 bytes
+  Anzahl Refills:    6
+  Flash Adresse:     0x001000 - 0x00107F
+  Verify Fehler:     0
+============================================================
+[ASSERT]: ✓ PASS - Watermark-basiertes Refilling funktioniert!
+============================================================
+→ Zyklen: 8520
+
+[TEST] QSPI Enable/Disable
+  [1/2] QPIEN (SPI Mode)...
+    qpi_flash: 1
+  [2/2] QPIEX (QSPI Mode)...
+    qpi_flash: 0
+[ASSERT] QPIEN aktiviert QPI (1): ✓ PASS
+[ASSERT] QPIEX deaktiviert QPI (0): ✓ PASS
+→ Zyklen: 74
+
+[TEST] QSPI RDID
+  [1/2] QPIEN...
+    qpi_flash: 1
+  [2/2] RDID (QSPI Mode)...
+  RX (4 bytes): ['0x00', '0x01', '0x60', '0x19']
+  ID gefunden bei Offset 1
+  Expected: ['0x01', '0x60', '0x19']
+  Got:      ['0x01', '0x60', '0x19']
+[ASSERT]: ✓ PASS
+→ Zyklen: 110
+
+[TEST] QSPI RDSR1
+  [1/2] QPIEN...
+  [2/2] RDSR1 (QSPI Mode)...
+  RX: ['0x00', '0x00']
+  SR1: 0x00 (WIP=0, WEL=0)
+[ASSERT]: ✓ PASS
+→ Zyklen: 88
+
+[TEST] QSPI WREN
+  [1/2] QPIEN...
+  [2/2] WREN (QSPI Mode)...
+    wel_flash (CS low): 1
+[ASSERT]: ✓ PASS
+→ Zyklen: 76
+
+[TEST] QSPI WRDI
+  [1/3] QPIEN...
+  [2/3] WREN (QSPI Mode)...
+    wel_flash: 1
+  [3/3] WRDI (QSPI Mode)...
+    wel_flash: 0
+[ASSERT] WREN setzt WEL:   ✓ PASS
+[ASSERT] WRDI löscht WEL:  ✓ PASS
+→ Zyklen: 94
+
+[TEST] QSPI CLSR
+  [1/3] QPIEN...
+  [2/3] WREN (QSPI Mode)...
+    wel_flash: 1
+  [3/3] CLSR (QSPI Mode)...
+    wel_flash: 0
+[ASSERT] WREN setzt WEL:   ✓ PASS
+[ASSERT] CLSR löscht WEL:  ✓ PASS
+→ Zyklen: 94
+
+[TEST] QSPI PP (Page Program)
+  [1/3] QPIEN...
+  [2/3] WREN + PP @ 0x007000 (QSPI, ein Frame)...
+  [3/3] Warte auf WIP=0...
+  Expected: ['0xAA', '0xBB', '0xCC', '0xDD', '0xEE']
+  Got:      ['0xAA', '0xBB', '0xCC', '0xDD', '0xEE']
+[ASSERT]: ✓ PASS
+→ Zyklen: 384
+
+[TEST] QSPI QIOR (Quad I/O Read)
+  [1/4] QPIEN...
+  [2/4] Write "QSPI!" @ 0x009000...
+  [3/4] QIOR @ 0x009000...
+  Total RX: 14 bytes
+  Raw RX: ['0x00', '0x00', '0x00', '0x00', '0x00', '0x00', '0x00', '0x00', '0x00', '0x51', '0x53', 
+'0x50', '0x49', '0x21']
+  Expected: b'QSPI!'
+  Got:      b'QSPI!'
+[ASSERT]: ✓ PASS
+→ Zyklen: 558
+
+[TEST] QSPI SE (Sector Erase)
+  [1/4] QPIEN...
+  [2/4] Write test data @ 0x00A000...
+    Memory[0x00A000] vor SE: 0x53
+  [3/4] SE @ 0x00A000...
+  [4/4] Warte auf WIP=0...
+  Vor SE:  0x53
+  Nach SE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 411
+
+[TEST] QSPI HBE (Half Block Erase)
+  [1/4] QPIEN...
+  [2/4] Write test data @ 0x008000...
+  [3/4] HBE @ 0x008000...
+  [4/4] Warte auf WIP=0...
+  Vor HBE:  0x48
+  Nach HBE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 433
+
+[TEST] QSPI BE (Block Erase)
+  [1/4] QPIEN...
+  [2/4] Write test data @ 0x00B000...
+  [3/4] BE @ 0x000000...
+  [4/4] Warte auf WIP=0...
+  Vor BE:  0x42
+  Nach BE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 421
+
+[TEST] QSPI CE (Chip Erase)
+  [1/4] QPIEN...
+  [2/4] Write test data @ 0x00C000...
+  [3/4] CE (Chip Erase)...
+  [4/4] Warte auf WIP=0...
+  Vor CE:  0x43
+  Nach CE: 0xFF
+[ASSERT]: ✓ PASS
+→ Zyklen: 421
+
+
+============================================================
+[TEST] QSPI Page Program mit aggressivem RX-Flush
+============================================================
+  [Setup] Leere FIFOs...
+
+  [0/4] QPIEN - Aktiviere QSPI Modus...
+    ✓ QSPI Modus aktiviert
+
+  [Konfiguration]
+  ---------------
+    Modus:        QSPI (4x Daten-Leitungen)
+    TX Watermark: 12 bytes
+    TX Interrupt: ENABLED
+    FIFO Depth:   32 bytes
+    Strategie:    AGGRESSIVES RX-Flushing!
+
+    Ziel-Adresse: 0x00E000
+    Payload Size: 128 bytes
+    Erste 16 Bytes: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+    Letzte 16 Bytes: 70 71 72 73 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F
+
+  [1/4] Page Program mit Watermark + Aggressive RX-Flush
+  --------------------------------------------------------
+    Phase 1: WREN + PP Command & Adresse ins TX FIFO
+
+    Phase 2: Initial Fill (16 bytes)
+    Schreibe: 00 01 02 03 04 05 06 07 08 09 0A 0B...
+    TX FIFO: ~21 bytes (WREN+PP+3Addr+16Data)
+
+    Phase 3: Transfer starten (CS LOW)
+    Phase 3a: Warte auf erste Echo-Bytes...
+    ✓ 6 initiale Echo-Bytes geleert
+
+    Phase 4: Watermark-Refill mit aggressivem RX-Flush
+    ----------------------------------------------------
+
+    🔔 IRQ #1: TX Watermark erreicht!
+       └─ Bytes geschrieben: 16/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 10 11 12 13 14 15 16 17 18 19...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #2: TX Watermark erreicht!
+       └─ Bytes geschrieben: 28/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 1C 1D 1E 1F 20 21 22 23 24 25...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #3: TX Watermark erreicht!
+       └─ Bytes geschrieben: 40/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 28 29 2A 2B 2C 2D 2E 2F 30 31...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #4: TX Watermark erreicht!
+       └─ Bytes geschrieben: 52/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 34 35 36 37 38 39 3A 3B 3C 3D...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #5: TX Watermark erreicht!
+       └─ Bytes geschrieben: 64/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 40 41 42 43 44 45 46 47 48 49...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #6: TX Watermark erreicht!
+       └─ Bytes geschrieben: 76/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 4C 4D 4E 4F 50 51 52 53 54 55...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #7: TX Watermark erreicht!
+       └─ Bytes geschrieben: 88/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 58 59 5A 5B 5C 5D 5E 5F 60 61...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #8: TX Watermark erreicht!
+       └─ Bytes geschrieben: 100/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 64 65 66 67 68 69 6A 6B 6C 6D...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    🔔 IRQ #9: TX Watermark erreicht!
+       └─ Bytes geschrieben: 112/128
+       └─ Refilling: 12 bytes...
+       └─ Daten: 70 71 72 73 74 75 76 77 78 79...
+       └─ Nach Refill: TX OK, IRQ=0
+
+    ⚠️ Finale 4 Bytes ohne IRQ (TX hatte Platz)
+
+    ✓ Alle 128 Bytes geschrieben!
+    ✓ Anzahl Refills: 9
+
+    Phase 5: Warte auf Transfer-Ende + kontinuierlicher RX-Flush...
+    ✓ Transfer beendet (CS HIGH)
+    ✓ 1 finale Echo-Bytes geleert
+    ✓ Total RX Echo geflusht: 457 bytes
+
+  [3/4] Warte auf Flash Programming...
+    ✓ Flash Programming abgeschlossen nach 2 Polls
+
+  [4/4] Verify: Lese Flash Memory
+    Flash Adresse: 0x00E000
+    Erste 16 Bytes: 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
+    Letzte 16 Bytes: 70 71 72 73 74 75 76 77 78 79 7A 7B 7C 7D 7E 7F
+
+    Bytes geprüft: 128
+    Fehler:        0
+    ✓ Alle 128 Bytes korrekt!
+
+============================================================
+QSPI WATERMARK + AGGRESSIVES RX-FLUSHING - ERGEBNIS
+============================================================
+  Payload Size:      128 bytes
+  TX Watermark:      12 bytes
+  Initial Fill:      16 bytes
+  Anzahl Refills:    9
+  RX Echo geflusht:  457 bytes
+  Verify Fehler:     0
+============================================================
+[ASSERT]: ✓ PASS - QSPI mit aggressivem RX-Flush funktioniert!
+============================================================
+→ Zyklen: 4098
+
+[TEST] QSPI Hello World
+  [1/3] QPIEN...
+  [2/3] Write "Hello QSPI!" @ 0x00D000...
+  [3/3] QIOR Read 11 bytes...
+  Total RX: 20 bytes
+  Expected: b'Hello QSPI!'
+  Got:      b'Hello QSPI!'
+[ASSERT]: ✓ PASS
+→ Zyklen: 698

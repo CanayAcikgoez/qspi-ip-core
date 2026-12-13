@@ -1,0 +1,110 @@
+Test RDID  (9Fh)
+Manufacturer: 0x01
+Type        : 0x60
+Size        : 0x19
+Test WREN  (06h)
+Test RDSR1 (05h)
+SR1V: 0x02
+Test QPIEN (38h)
+Test QPIEX (F5h)
+Test WRDI  (04h)
+Test CLSR  (30h)
+Test WREN  (06h)
+Test Page Program (02h) from 0x000000
+000000:48 000001:65 000002:6C 000003:6C 000004:6F 000005:20 000006:57 000007:6F 000008:72 000009:6C 00000A:64 00000B:21 
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x00
+Test READ  (03h) from 0x000000
+0x000000: H
+0x000001: e
+0x000002: l
+0x000003: l
+0x000004: o
+0x000005:  
+0x000006: W
+0x000007: o
+0x000008: r
+0x000009: l
+0x00000A: d
+0x00000B: !
+Test WREN  (06h)
+Test Page Program (02h) from 0x000000
+Test Sector Erase (20h) (4KB) from 0x000004
+000000:00 000001:64 000002:6C 000003:60 000004:FF 000005:FF 000006:FF 000007:FF 000008:FF 000009:FF 00000A:FF 00000B:FF 
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x00
+Test RDID  (9Fh)
+Manufacturer: 0x01
+Type        : 0x60
+Size        : 0x19
+Test QPIEN (38h)
+Test RDID  (9Fh)
+Manufacturer: 0x01
+Type        : 0x60
+Size        : 0x19
+Test WREN  (06h)
+Test RDSR1 (05h)
+SR1V: 0x02
+Test WRDI  (04h)
+Test RDSR1 (05h)
+SR1V: 0x00
+Test WREN  (06h)
+Test RDSR1 (05h)
+SR1V: 0x02
+Test CLSR  (30h)
+Test RDSR1 (05h)
+SR1V: 0x00
+Test WREN  (06h)
+Test Page Program (02h) from 0x000033
+000033:48 000034:65 000035:6C 000036:6C 000037:6F 000038:20 000039:57 00003A:6F 00003B:72 00003C:6C 00003D:64 00003E:21 
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x01
+Test RDSR1 (05h)
+SR1V: 0x00
+Test QIOR  (EBh) from 0x000033
+0x000033: H (48)
+0x000034: e (65)
+0x000035: l (6C)
+0x000036: l (6C)
+0x000037: o (6F)
+0x000038:   (20)
+0x000039: W (57)
+0x00003A: o (6F)
+0x00003B: r (72)
+0x00003C: l (6C)
+0x00003D: d (64)
+0x00003E: ! (21)

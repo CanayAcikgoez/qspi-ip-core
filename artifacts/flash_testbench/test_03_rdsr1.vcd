@@ -1,0 +1,831 @@
+$timescale 1ns $end
+$scope module logic $end
+$var wire 24 addr_0 addr_0 $end
+$var wire 5 bitpos_0 bitpos_0 $end
+$var wire 8 cr2v_0 cr2v_0 $end
+$var wire 1 cs cs $end
+$var wire 8 data_0 data_0 $end
+$var wire 8 data_reg_0 data_reg_0 $end
+$var wire 4 i i $end
+$var wire 8 insn_0 insn_0 $end
+$var wire 8 instr_0 instr_0 $end
+$var wire 1 mode_0 mode_0 $end
+$var wire 4 o o $end
+$var wire 4 o_0 o_0 $end
+$var wire 1 qpi_0 qpi_0 $end
+$var wire 1 sclk sclk $end
+$var wire 1 sclk_prev_0 sclk_prev_0 $end
+$var wire 8 sr1v_0 sr1v_0 $end
+$var wire 8 sr2v_0 sr2v_0 $end
+$var wire 3 state_0 state_0 $end
+$var wire 1 wel_0 wel_0 $end
+$var wire 1 wip_0 wip_0 $end
+$var wire 5 wip_reg_0 wip_reg_0 $end
+$upscope $end
+$enddefinitions $end
+$dumpvars
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b110 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+$end
+#0
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b110 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#10
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b110 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#20
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b1100 insn_0
+b110 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#30
+b0 addr_0
+b1 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b1100 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#40
+b0 addr_0
+b1 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b11000 insn_0
+b1100 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#50
+b0 addr_0
+b10 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b11000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#60
+b0 addr_0
+b10 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b110000 insn_0
+b11000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#70
+b0 addr_0
+b11 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b110000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#80
+b0 addr_0
+b11 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b1100000 insn_0
+b110000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#90
+b0 addr_0
+b100 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b1100000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#100
+b0 addr_0
+b100 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b11000000 insn_0
+b1100000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#110
+b0 addr_0
+b101 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b1 i
+b0 insn_0
+b11000000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#120
+b0 addr_0
+b101 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b1 i
+b10000001 insn_0
+b11000000 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#130
+b0 addr_0
+b110 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b10000001 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#140
+b0 addr_0
+b110 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b10 insn_0
+b10000001 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#150
+b0 addr_0
+b111 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b1 i
+b0 insn_0
+b10 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#160
+b0 addr_0
+b111 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b1 i
+b101 insn_0
+b10 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#170
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#180
+b0 addr_0
+b0 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#190
+b0 addr_0
+b1 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#200
+b0 addr_0
+b1 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#210
+b0 addr_0
+b10 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#220
+b0 addr_0
+b10 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#230
+b0 addr_0
+b11 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#240
+b0 addr_0
+b11 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#250
+b0 addr_0
+b100 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#260
+b0 addr_0
+b100 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#270
+b0 addr_0
+b101 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#280
+b0 addr_0
+b101 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#290
+b0 addr_0
+b110 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#300
+b0 addr_0
+b110 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b1 o
+b1 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#310
+b0 addr_0
+b111 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b1 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#320
+b0 addr_0
+b111 bitpos_0
+b0 cr2v_0
+b0 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b1 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b11 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#330
+b0 addr_0
+b1000 bitpos_0
+b0 cr2v_0
+b1 cs
+b0 data_0
+b0 data_reg_0
+b0 i
+b0 insn_0
+b101 instr_0
+b0 mode_0
+b0 o
+b0 o_0
+b0 qpi_0
+b0 sclk
+b0 sclk_prev_0
+b10 sr1v_0
+b0 sr2v_0
+b0 state_0
+b1 wel_0
+b0 wip_0
+b0 wip_reg_0
+
+#340
